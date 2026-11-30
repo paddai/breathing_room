@@ -47,8 +47,40 @@ export default function AuthProvider({ children }) {
     setUser(res.user);
   }, []);
 
-  const login = useCallback(async (email, password) => finish(await api.post("/auth/login", { email, password })), [finish]);
-  const register = useCallback(async (email, password) => finish(await api.post("/auth/register", { email, password })), [finish]);
+  // Sign-in can be two steps. If the server answers with twoFactorRequired or enrollmentRequired there is no token yet:
+  // the caller (LoginPage) continues with the code screen. Only a response with a token finishes the sign-in.
+  const login = useCallback(
+    async (email, password) => {
+      const res = await api.post("/auth/login", { email, password });
+      if (res.token) finish(res);
+      return res;
+    },
+    [finish]
+  );
+  const register = useCallback(
+    async (email, password) => {
+      const res = await api.post("/auth/register", { email, password });
+      if (res.token) finish(res);
+      return res;
+    },
+    [finish]
+  );
+  const verifyCode = useCallback(
+    async (challengeToken, code) => {
+      const res = await api.post("/auth/2fa/verify", { challengeToken, code });
+      finish(res);
+      return res;
+    },
+    [finish]
+  );
+
+  // Re-reads role and 2FA status from the server (for example after turning 2FA on).
+  const refreshUser = useCallback(async () => {
+    const me = await api.get("/auth/me");
+    const session = loadSession();
+    if (session) saveSession({ ...session, user: me });
+    setUser(me);
+  }, []);
 
   const logout = useCallback(() => {
     clearSession();
@@ -65,8 +97,8 @@ export default function AuthProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ user, profile, avatarUrl, refreshProfile, login, register, logout, deleteAccount }),
-    [user, profile, avatarUrl, refreshProfile, login, register, logout, deleteAccount]
+    () => ({ user, isAdmin: user?.role === "ADMIN", profile, avatarUrl, refreshProfile, refreshUser, login, register, verifyCode, completeSignIn: finish, logout, deleteAccount }),
+    [user, profile, avatarUrl, refreshProfile, refreshUser, login, register, verifyCode, finish, logout, deleteAccount]
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

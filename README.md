@@ -86,11 +86,14 @@ avalanche), `ScenarioMath` (the 401(k) what-if), `GoalMath` (goals) and `DollarG
 These classes have no Spring or database code, so they are easy to unit test.
 
 ## Documents
-`docs/API.md` (every REST endpoint), `docs/SECURITY.md` (how data is protected and what is not), `docs/user-flow.png` (user flow diagram).
+`docs/API.md` (every REST endpoint), `docs/SECURITY.md` (how data is protected and what is not), `docs/ADMIN_AND_2FA.md` (roles, administrator setup, 2FA), `docs/SECURITY_LAB.md` (safe local flooding demo), `docs/user-flow.png` (user flow diagram).
 
-## Accounts and security
-Sign-up and sign-in use BCrypt-hashed passwords and signed tokens, and every row belongs to a user. Details, limits, and a deployment checklist are in
-`docs/SECURITY.md`. The REST endpoints are listed in `docs/API.md`. Set `JWT_SECRET` in `backend/.env` (see `.env.example`).
+## Accounts, roles and security
+Sign-up and sign-in use BCrypt-hashed passwords and signed tokens, and every row belongs to a user. There are two roles: **Customer** (the budgeting app)
+and **Administrator** (a separate console for accounts, sign-in activity, security events and system status, with no access to anyone's finances).
+Administrators must use two-factor sign-in (authenticator app); customers can turn it on in Settings. Requests are rate limited, and a local-only
+**security lab** demonstrates request flooding and the rate-limit fix. Details: `docs/SECURITY.md`, `docs/ADMIN_AND_2FA.md`, `docs/SECURITY_LAB.md`.
+The REST endpoints are in `docs/API.md`. Set `JWT_SECRET`, `TWOFA_ENCRYPTION_KEY`, `ADMIN_EMAIL` and `ADMIN_INITIAL_PASSWORD` in `backend/.env` (see `.env.example`).
 
 ## Project layout
 ```

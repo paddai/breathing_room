@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api, useLoad } from "../api";
 import { useAuth } from "../auth/authContext";
+import TwoFactorCard from "../components/TwoFactorCard";
 import { Badge, Card, ErrorBox, Field, Loading, Notice, PageHead } from "../components/ui";
 
 const loadStatus = () => api.get("/advisor/status");
@@ -59,6 +60,8 @@ export default function SettingsPage() {
     <>
       <PageHead title="Settings" sub="Your account, sample data, AI status, and privacy." />
       {message && <Notice>{message}</Notice>}
+
+      <TwoFactorCard />
 
       <Card title="Your account">
         <p>

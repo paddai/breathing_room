@@ -75,9 +75,16 @@ public final class Dtos {
 
     public record PasswordRequest(String password) {}
 
-    public record UserDto(Long id, String email) {}
+    /** role is CUSTOMER or ADMIN. The browser uses it only to choose which screens to show; the server checks it again on every request. */
+    public record UserDto(Long id, String email, String role, boolean twoFactorEnabled) {}
 
-    public record AuthResponse(String token, long expiresInSeconds, UserDto user) {}
+    /**
+     * Either a finished sign-in (token is set) or a half-finished one:
+     * twoFactorRequired = enter the code from your authenticator app; enrollmentRequired = set up 2FA first (administrators).
+     * challengeToken is a short-lived proof that the password was right; it cannot open the app by itself.
+     */
+    public record AuthResponse(String token, long expiresInSeconds, UserDto user, boolean twoFactorRequired,
+                               boolean enrollmentRequired, String challengeToken) {}
 
     // ---- Profile ----
     public record ProfileDto(Long id, String email, String displayName, boolean hasAvatar) {}
