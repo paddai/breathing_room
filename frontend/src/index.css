@@ -206,3 +206,22 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--teal-soft);
 .table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .table th, .table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .table th { color: var(--ink-soft); font-weight: 600; }
+
+/* ---------- admin, tables, 2FA ---------- */
+.section-title { margin: 22px 0 10px; font-family: 'Fraunces', Georgia, serif; }
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.data th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); padding: 8px 10px; border-bottom: 2px solid var(--line); }
+table.data td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data td.actions { white-space: nowrap; display: flex; gap: 6px; }
+.nowrap { white-space: nowrap; }
+.small { font-size: 13px; }
+code { background: var(--paper); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+.code-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 14px; border: 1px dashed var(--line); border-radius: 10px; background: var(--paper); }
+.code-box code { font-size: 15px; letter-spacing: 0.06em; background: transparent; }
+.code-box.single { grid-template-columns: 1fr; }
+.code-box.single code { font-size: 17px; word-break: break-all; }
+.minibars { display: flex; align-items: flex-end; gap: 4px; height: 90px; padding-top: 6px; }
+.minibar { flex: 1; height: 100%; display: flex; align-items: flex-end; background: var(--paper); border-radius: 4px; }
+.minibar span { display: block; width: 100%; min-height: 2px; background: var(--teal); border-radius: 4px; }
+.minibar span.warn { background: var(--gold); }

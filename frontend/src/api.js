@@ -26,7 +26,12 @@ async function send(path, options = {}) {
 
 // Turns an error answer into an Error. If the server named the inputs that are wrong, they are on error.fieldErrors.
 async function failure(res) {
-  let message = `Something went wrong (error ${res.status}). Please try again.`;
+  let message =
+    res.status === 403
+      ? "You do not have permission to do that."
+      : res.status === 429
+        ? "Too many requests. Please wait a moment and try again."
+        : `Something went wrong (error ${res.status}). Please try again.`;
   let fieldErrors = null;
   try {
     const body = await res.json();
